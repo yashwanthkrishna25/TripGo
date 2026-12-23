@@ -59,6 +59,32 @@ app.get("/api/health", (_req, res) => {
   res.json({ ok: true, service: "tripgo-backend", timestamp: Date.now() });
 });
 
+// Smart rotating QR router for YK Business Card (alternates 2 portfolios per scan & per device)
+const YK_PORTFOLIOS = [
+  "https://3d-portfolio-yashwanths-projects-1918d04e.vercel.app/",
+  "https://portfolio-folder.netlify.app/",
+];
+let ykGlobalCursor = Math.floor(Date.now() / 1000) % 2;
+
+app.get("/api/yk", (req, res) => {
+  res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, private");
+  res.setHeader("Pragma", "no-cache");
+  res.setHeader("Expires", "0");
+
+  const cookieHeader = String(req.headers.cookie || "");
+  const match = cookieHeader.match(/(?:^|;\s*)yk_last=(0|1)/);
+  let nextIdx;
+  if (match) {
+    nextIdx = match[1] === "0" ? 1 : 0;
+  } else {
+    ykGlobalCursor = (ykGlobalCursor + 1) % 2;
+    nextIdx = ykGlobalCursor;
+  }
+
+  res.setHeader("Set-Cookie", `yk_last=${nextIdx}; Max-Age=31536000; Path=/; SameSite=Lax`);
+  return res.redirect(302, YK_PORTFOLIOS[nextIdx]);
+});
+
 app.get("/api/connectors/status", async (_req, res) => {
   let youpiOnline = false;
   const youpiUrl = process.env.YOUPI_PG_URL || process.env.VITE_YOUPI_PG_URL;
