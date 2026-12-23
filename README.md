@@ -16,39 +16,55 @@
 
 ---
 
-## Visual Experience Showcase
+## Live Application Screenshots
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?auto=format&fit=crop&w=1400&q=85" alt="4K Coastal Escapes" />
+      <img src="./docs/screenshots/01-landing-hero.jpg" alt="TripGo 4K Landing Hero & AI Trip Search" />
       <br />
-      <strong>4K Destination Hero &amp; Smart Budget Planner</strong>
+      <strong>1. 4K Destination Hero &amp; Instant Trip Bar</strong>
       <br />
-      <sub>Curated global &amp; Indian landmarks calibrated strictly to customer budget &amp; days.</sub>
+      <sub>GPS origin detection, budget-aware input, quick AI concierge &amp; 5 travel modes.</sub>
     </td>
     <td align="center" width="50%">
-      <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1400&q=85" alt="Multi-Modal Rail & Transit Studio" />
+      <img src="./docs/screenshots/02-itinerary-overview.jpg" alt="AI Trip Blueprint & Day-by-Day Itinerary" />
       <br />
-      <strong>Unified In-App Multi-Modal Booking Studio</strong>
+      <strong>2. AI Itinerary &amp; Smart Rain/Rush Swap</strong>
       <br />
-      <sub>IRCTC-style trains, 2-deck bus seat maps, 7-day flight fare ribbons &amp; Bike/Auto/Cab fares.</sub>
+      <sub>Luxury city skyline banners, live remaining budget meter &amp; Master QR Pass.</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85" alt="Luxury Stays & Partner Hotels" />
+      <img src="./docs/screenshots/03-transit-booking-studio.jpg" alt="Direct In-App Multi-Modal Travel Booking Studio" />
       <br />
-      <strong>Live Google Places (New) Hotels &amp; Stays</strong>
+      <strong>3. Direct In-App Travel Booking Studio</strong>
       <br />
-      <sub>Real-time hotel availability, room selection, and direct Partner UPI or Split checkout.</sub>
+      <sub>Flights, Trains, 2-Deck Bus Seat Maps &amp; Local Bike/Auto/Cab inside TripGo.</sub>
     </td>
     <td align="center" width="50%">
-      <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1400&q=85" alt="Authentic Local Food & Table Reservation" />
+      <img src="./docs/screenshots/04-hotels-stays.jpg" alt="Budget-Matched Hotels & Partner Stays" />
       <br />
-      <strong>Famous Cuisine Discovery &amp; Table Booking</strong>
+      <strong>4. Budget-Matched Hotels &amp; Partner Stays</strong>
       <br />
-      <sub>Authentic regional dish pricing plus in-app table reservation with instant QR passes.</sub>
+      <sub>Verified partner stays + live Google Places properties with room &amp; UPI checkout.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./docs/screenshots/05-food-dining.jpg" alt="Famous Local Dishes & Restaurant Booking" />
+      <br />
+      <strong>5. Famous Food &amp; Curated Dining Reservations</strong>
+      <br />
+      <sub>Regional specialty dishes with real prices plus in-app table booking.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./docs/screenshots/06-budget-toolkit.jpg" alt="End-to-End Budget Breakdown & Smart Toolkit" />
+      <br />
+      <strong>6. End-to-End Budget Breakdown &amp; Smart Toolkit</strong>
+      <br />
+      <sub>Category spend bars, group expense split, currency conversion &amp; local safety tips.</sub>
     </td>
   </tr>
 </table>
