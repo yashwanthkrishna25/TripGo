@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="28" fill="#F4EFEA" />
+  <circle cx="60" cy="60" r="50" stroke="#232620" stroke-width="3.5" />
+  <circle cx="60" cy="60" r="44" stroke="#232620" stroke-width="1.5" />
+
+  <!-- Coral Flight Arc & Airplane -->
+  <path d="M28 45C42 30 62 24 80 26" stroke="#F25C6E" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M77 20L93 22L83 31L81 26L77 20Z" fill="#F25C6E" />
+
+  <!-- Luggage on Roof -->
+  <rect x="46" y="42" width="11" height="7" rx="1.5" fill="#F4EFEA" stroke="#232620" stroke-width="2.2" />
+  <rect x="59" y="39" width="16" height="10" rx="2" fill="#F4EFEA" stroke="#232620" stroke-width="2.2" />
+  <line x1="65" y1="39" x2="65" y2="49" stroke="#F25C6E" stroke-width="2" />
+
+  <!-- Vintage Car Body -->
+  <path d="M36 66C36 58 43 49 54 49H68C77 49 84 56 85 64L89 67C90 68 90 73 87 74H34C31 74 31 68 36 66Z" fill="#F4EFEA" stroke="#232620" stroke-width="2.6" stroke-linejoin="round" />
+  <!-- Windows -->
+  <path d="M46 53H57V61H41L46 53Z" fill="#232620" />
+  <path d="M61 53H72L77 61H61V53Z" fill="#232620" />
+  <!-- Taillight & Headlight -->
+  <circle cx="34" cy="69" r="2.2" fill="#F25C6E" />
+  <circle cx="85" cy="69" r="2" fill="#F25C6E" />
+  <!-- Wheels -->
+  <circle cx="44" cy="75" r="6" fill="#232620" stroke="#F4EFEA" stroke-width="2" />
+  <circle cx="44" cy="75" r="2" fill="#F4EFEA" />
+  <circle cx="77" cy="75" r="6" fill="#232620" stroke="#F4EFEA" stroke-width="2" />
+  <circle cx="77" cy="75" r="2" fill="#F4EFEA" />
+
+  <!-- Winding Road & Compass -->
+  <path d="M22 86C44 77 76 77 98 86" stroke="#232620" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M38 92C44 86 50 83 54 82" stroke="#232620" stroke-width="2" stroke-dasharray="4 3" />
+  <circle cx="60" cy="91" r="8" fill="#F4EFEA" stroke="#232620" stroke-width="2.2" />
+  <path d="M64 87L61 92L56 95L59 90L64 87Z" fill="#F25C6E" />
+</svg>

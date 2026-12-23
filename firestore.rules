@@ -1,0 +1,82 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'yash.admin@tripgo.app' ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin')
+      );
+    }
+
+    function isValidNonEmptyString(val, maxLen) {
+      return val is string && val.size() > 0 && val.size() <= maxLen;
+    }
+
+    // User profiles & AI Concierge chat threads (Privilege-escalation hardened: non-admins cannot set role='admin')
+    match /users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow create: if isSignedIn()
+                    && (request.auth.uid == userId || isAdmin())
+                    && (isAdmin() || !('role' in request.resource.data) || request.resource.data.role == 'customer');
+      allow update: if isSignedIn() && (
+        isAdmin() || (
+          request.auth.uid == userId &&
+          request.resource.data.role == resource.data.role
+        )
+      );
+      allow delete: if isAdmin();
+
+      match /chats/{chatId} {
+        allow read, write: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      }
+    }
+
+    // AI Trips: customers own their trips; admins have full audit & control
+    match /AITrips/{tripId} {
+      allow read: if resource.data.isPublic == true
+                  || isAdmin()
+                  || (isSignedIn() && (
+                      resource.data.userId == request.auth.uid
+                      || resource.data.userEmail == request.auth.token.email
+                    ));
+      allow create: if isSignedIn()
+                    && request.resource.data.userId == request.auth.uid
+                    && isValidNonEmptyString(request.resource.data.userSelection.location, 180);
+      allow update, delete: if isAdmin()
+                            || (isSignedIn() && (
+                                resource.data.userId == request.auth.uid
+                                || resource.data.userEmail == request.auth.token.email
+                              ));
+    }
+
+    // Hotels & Curated Properties: public read; Admin-only write
+    match /hotels/{hotelId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Bookings & Payment Ledger
+    match /bookings/{bookingId} {
+      allow read: if isAdmin()
+                  || (isSignedIn() && (
+                      resource.data.customerId == request.auth.uid
+                      || resource.data.customerEmail == request.auth.token.email
+                    ));
+      allow create: if isSignedIn()
+                    && request.resource.data.customerId == request.auth.uid
+                    && request.resource.data.amount is number
+                    && request.resource.data.amount >= 0;
+      allow update: if isAdmin()
+                    || (isSignedIn()
+                        && resource.data.customerId == request.auth.uid
+                        && request.resource.data.settlementState == resource.data.settlementState
+                        && request.resource.data.amount == resource.data.amount);
+      allow delete: if isAdmin();
+    }
+  }
+}

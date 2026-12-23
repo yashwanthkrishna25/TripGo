@@ -1,0 +1,112 @@
+@import "leaflet/dist/leaflet.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 60 · 30 · 10 Palette: Warm Stone (#F4EFEA 60%), Moss Black (#232620 30%), Coral Pink (#F25C6E 10%) */
+@layer base {
+  :root {
+    --background: 30 27% 94%; /* Warm Stone #F4EFEA */
+    --foreground: 96 9% 14%; /* Moss Black #232620 */
+    --card: 32 33% 98%;
+    --card-foreground: 96 9% 14%;
+    --popover: 32 33% 98%;
+    --popover-foreground: 96 9% 14%;
+    --primary: 353 85% 65%; /* TripGo Coral Pink #F25C6E */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 176 42% 32%; /* Moss Teal */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 30 16% 87%;
+    --muted-foreground: 96 7% 40%;
+    --accent: 32 22% 89%;
+    --accent-foreground: 96 9% 14%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 14% 84%;
+    --input: 30 14% 82%;
+    --ring: 353 85% 65%;
+    --radius: 0.95rem;
+  }
+
+  .dark {
+    --background: 96 10% 10%; /* Single Cohesive Moss Black Dark */
+    --foreground: 30 27% 95%;
+    --card: 96 9% 14%; /* #232620 */
+    --card-foreground: 30 27% 95%;
+    --popover: 96 9% 14%;
+    --popover-foreground: 30 27% 95%;
+    --primary: 353 85% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 176 45% 38%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 96 8% 20%;
+    --muted-foreground: 30 12% 68%;
+    --accent: 96 8% 22%;
+    --accent-foreground: 30 27% 95%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 96 8% 22%;
+    --input: 96 8% 24%;
+    --ring: 353 85% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans overflow-x-hidden;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.uiverse-glow-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.uiverse-glow-btn::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: rotate(25deg);
+  transition: left 0.55s ease;
+}
+
+.uiverse-glow-btn:hover::after {
+  left: 130%;
+}
+
+.uiverse-glow-btn:hover {
+  transform: translateY(-2px);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
