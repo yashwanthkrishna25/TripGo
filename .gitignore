@@ -17,6 +17,7 @@ server/.env
 server/data/*.json
 brag-output/
 social-kit/
+social-kit-v2/
 
 # Editor directories and files
 .vscode/*
