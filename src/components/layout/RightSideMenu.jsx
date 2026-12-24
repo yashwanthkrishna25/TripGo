@@ -13,6 +13,7 @@ import {
   Settings,
   ShieldAlert,
   ShieldCheck,
+  Star,
   Sun,
   Tag,
   TicketCheck,
@@ -55,6 +56,7 @@ export function RightSideMenu({ open = false, onClose, embedded = false, onOpenC
     { icon: FolderHeart, label: "Saved AI Trips", desc: "Your planned itineraries", path: "/my-trips?tab=trips" },
     { icon: TicketCheck, label: "Tickets & QR Passes", desc: "Bookings, PNRs & receipts", path: "/my-trips?tab=bookings" },
     { icon: Bot, label: "TripGo Genius Studio", desc: "Upload food, hotel or antique photo", path: "/ai-concierge" },
+    { icon: Star, label: "Rate & Review TripGo", desc: "5-star customer feedback", path: "/feedback" },
     {
       icon: MessageSquareText,
       label: "Quick AI Chat",
@@ -73,6 +75,7 @@ export function RightSideMenu({ open = false, onClose, embedded = false, onOpenC
     { icon: CreditCard, label: "Real-Time Bookings", desc: "Payments & reconciliation", path: "/admin?tab=bookings" },
     { icon: Building2, label: "Manage Hotels & Photos", desc: "Upload device images & publish", path: "/admin?tab=hotels" },
     { icon: Compass, label: "Customer AI Trips", desc: "Inspect all generated trips", path: "/admin?tab=trips" },
+    { icon: Star, label: "Customer Reviews", desc: "Ratings & social feedback", path: "/admin?tab=reviews" },
     { icon: Users, label: "Users & Roles", desc: "Manage customer accounts", path: "/admin?tab=users" },
     { icon: ShieldAlert, label: "20-Point Security Audit", desc: "Checklist & system health", path: "/admin?tab=security" },
     { icon: Settings, label: "Admin Settings", desc: "Profile photo & preferences", path: "/settings" },

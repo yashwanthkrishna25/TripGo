@@ -10,6 +10,7 @@ import paymentsRouter from "./routes/payments.js";
 import providersRouter from "./routes/providers.js";
 import notificationsRouter from "./routes/notifications.js";
 import connectorsRouter from "./routes/connectors.js";
+import feedbackRouter from "./routes/feedback.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // Load root .env.local / .env cleanly so user only manages one env file
@@ -54,6 +55,7 @@ app.use(express.json({ limit: "2mb" }));
 app.use("/api/providers", providersRouter);
 app.use("/api/notifications", notificationsRouter);
 app.use("/api/connectors", connectorsRouter);
+app.use("/api/feedback", feedbackRouter);
 
 app.get("/api/health", (_req, res) => {
   res.json({ ok: true, service: "tripgo-backend", timestamp: Date.now() });

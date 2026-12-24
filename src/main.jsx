@@ -16,6 +16,7 @@ const MyTripsPage = lazy(() => import("@/pages/MyTripsPage"));
 const AdminDashboardPage = lazy(() => import("@/pages/AdminDashboardPage"));
 const AIConciergePage = lazy(() => import("@/pages/AIConciergePage"));
 const SettingsPage = lazy(() => import("@/pages/SettingsPage"));
+const FeedbackPage = lazy(() => import("@/pages/FeedbackPage"));
 const PrivacyPolicyPage = lazy(() =>
   import("@/pages/LegalPages").then((m) => ({ default: m.PrivacyPolicyPage }))
 );
@@ -47,6 +48,7 @@ const router = createBrowserRouter([
       { path: "view-trip/:tripId", element: withSuspense(<ViewTripPage />) },
       { path: "my-trips", element: withSuspense(<MyTripsPage />) },
       { path: "ai-concierge", element: withSuspense(<AIConciergePage />) },
+      { path: "feedback", element: withSuspense(<FeedbackPage />) },
       { path: "settings", element: withSuspense(<SettingsPage />) },
       { path: "admin", element: withSuspense(<AdminDashboardPage />) },
       { path: "privacy-policy", element: withSuspense(<PrivacyPolicyPage />) },

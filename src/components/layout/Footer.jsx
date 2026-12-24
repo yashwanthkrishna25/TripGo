@@ -47,6 +47,11 @@ export function Footer() {
                   Trips &amp; Bookings
                 </Link>
               </li>
+              <li>
+                <Link to="/feedback" className="hover:text-primary transition-colors">
+                  Customer Reviews &amp; Ratings
+                </Link>
+              </li>
             </ul>
           </div>
 

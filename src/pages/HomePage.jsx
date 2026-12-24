@@ -16,6 +16,7 @@ import { BentoDestinations } from "@/components/landing/BentoDestinations";
 import { OffersShowcase, OffersWelcomePopup } from "@/components/landing/OffersBanner";
 import { SignatureDiscoveryStrip } from "@/components/landing/SignatureDiscoveryStrip";
 import { FeaturesSection } from "@/components/landing/FeaturesSection";
+import { CustomerReviewsStrip } from "@/components/landing/CustomerReviewsStrip";
 import { Footer } from "@/components/layout/Footer";
 import { LocationAutocomplete } from "@/components/planner/LocationAutocomplete";
 import { Button } from "@/components/ui/button";
@@ -224,6 +225,7 @@ function SignedInCustomerHome({ user, onOpenChat }) {
         <SignatureDiscoveryStrip />
         <BentoDestinations />
       </div>
+      <CustomerReviewsStrip />
 
       <div className="flex justify-center pb-8">
         <Button
@@ -270,6 +272,7 @@ export default function HomePage() {
         <BentoDestinations />
       </div>
       <FeaturesSection />
+      <CustomerReviewsStrip />
 
       {/* Landing Bottom CTA */}
       <section className="mx-auto mb-20 max-w-7xl px-4 sm:px-6 lg:px-8">

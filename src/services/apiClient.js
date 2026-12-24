@@ -133,3 +133,21 @@ export async function estimateLocalRides(payload) {
     body: JSON.stringify(payload),
   }, 10000);
 }
+
+export async function fetchPublicFeedback() {
+  return requestJson("/api/feedback", { method: "GET" }, 5000);
+}
+
+export async function postCustomerFeedback(payload) {
+  return requestJson("/api/feedback", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  }, 6000);
+}
+
+export async function deleteBackendFeedback(adminToken, id) {
+  return requestJson(`/api/feedback/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${adminToken}` },
+  }, 6000);
+}

@@ -23,6 +23,7 @@ import {
   ShieldAlert,
   ShieldCheck,
   Sparkles,
+  Star,
   Trash2,
   TrendingUp,
   Users,
@@ -54,6 +55,7 @@ import {
   saveBackendConnectors,
   testBackendConnector,
 } from "@/services/apiClient";
+import { fetchCustomerFeedback, removeCustomerFeedback } from "@/services/feedbackService";
 import { geocodeLocation } from "@/services/locationService";
 import { CURRENCIES, SelectBudgetOptions } from "@/constants/options";
 import { formatCurrency } from "@/utils/formatters";
@@ -113,6 +115,8 @@ export default function AdminDashboardPage() {
   const [trips, setTrips] = useState([]);
   const [hotels, setHotels] = useState([]);
   const [bookings, setBookings] = useState([]);
+  const [feedbackReviews, setFeedbackReviews] = useState([]);
+  const [feedbackSummary, setFeedbackSummary] = useState({ averageRating: 0, totalReviews: 0 });
   const [liveSynced, setLiveSynced] = useState(false);
   const [connectorState, setConnectorState] = useState({ backendOnline: false, connectors: {} });
   const [adminApiToken, setAdminApiToken] = useState("");
@@ -291,6 +295,10 @@ export default function AdminDashboardPage() {
     if (user?.role !== "admin") return undefined;
 
     fetchConnectorStatus().then(setConnectorState);
+    fetchCustomerFeedback().then((res) => {
+      setFeedbackReviews(res.reviews || []);
+      setFeedbackSummary(res.summary || { averageRating: 0, totalReviews: 0 });
+    });
     const unsubs = [];
 
     unsubs.push(
@@ -367,6 +375,22 @@ export default function AdminDashboardPage() {
           setLiveSynced(true);
         },
         () => mergeBookings([])
+      )
+    );
+
+    unsubs.push(
+      onSnapshot(
+        collection(db, "feedback"),
+        (snap) => {
+          const list = snap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+          if (list.length > 0) {
+            setFeedbackReviews(list);
+          }
+          setLiveSynced(true);
+        },
+        () => {}
       )
     );
 
@@ -701,11 +725,19 @@ export default function AdminDashboardPage() {
     }
   };
 
+  const handleDeleteReview = async (reviewId) => {
+    const token = await ensureAdminApiToken().catch(() => "");
+    await removeCustomerFeedback(reviewId, token);
+    setFeedbackReviews((prev) => prev.filter((r) => r.id !== reviewId));
+    toast.success("Customer review removed");
+  };
+
   const tabs = [
     { id: "overview", label: "Overview", icon: BarChart3 },
     { id: "bookings", label: "Bookings", icon: CreditCard, count: bookings.length },
     { id: "hotels", label: "Hotels", icon: Building2, count: hotels.length },
     { id: "trips", label: "Trips", icon: Compass, count: trips.length },
+    { id: "reviews", label: "Reviews", icon: Star, count: feedbackReviews.length },
     { id: "users", label: "Users", icon: Users, count: users.length },
     { id: "security", label: "Security", icon: ShieldAlert },
   ];
@@ -1776,6 +1808,74 @@ export default function AdminDashboardPage() {
               </Card>
             ))}
           </div>
+        )}
+
+        {/* REVIEWS TAB */}
+        {activeTab === "reviews" && (
+          <Card className="p-6">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="flex items-center gap-2 font-display text-xl font-bold">
+                  <Star className="h-5 w-5 fill-amber-400 text-amber-400" /> Customer Ratings &amp; Social Feedback
+                </h2>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Live reviews submitted from LinkedIn, Instagram, Facebook, WhatsApp &amp; TripGo web visitors.
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <Badge variant="secondary" className="font-mono text-xs">
+                  Avg {feedbackSummary.averageRating || "—"} ★ ({feedbackReviews.length} reviews)
+                </Badge>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => navigate("/feedback")}
+                  className="rounded-full text-xs"
+                >
+                  Open Public Feedback Page →
+                </Button>
+              </div>
+            </div>
+
+            {feedbackReviews.length === 0 ? (
+              <div className="rounded-2xl border border-dashed p-8 text-center text-xs text-muted-foreground">
+                No customer reviews submitted yet. Share <span className="font-mono font-semibold text-primary">https://trip-go-chi.vercel.app/feedback</span> on LinkedIn, Instagram &amp; WhatsApp to collect ratings!
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {feedbackReviews.map((rev) => (
+                  <div
+                    key={rev.id}
+                    className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border bg-background/70 p-4"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-bold text-sm">{rev.name}</span>
+                        <Badge variant="secondary" className="text-[10px]">
+                          {rev.rating} ★ • {rev.category || "Overall"}
+                        </Badge>
+                        {rev.city && (
+                          <span className="text-[11px] text-muted-foreground">{rev.city}</span>
+                        )}
+                        {rev.testedCity && (
+                          <span className="text-[11px] text-primary">Tested: {rev.testedCity}</span>
+                        )}
+                      </div>
+                      <p className="mt-2 text-xs leading-relaxed text-foreground">{rev.comment}</p>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="destructive"
+                      onClick={() => handleDeleteReview(rev.id)}
+                      className="rounded-full text-xs"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </Card>
         )}
 
         {/* USERS TAB */}

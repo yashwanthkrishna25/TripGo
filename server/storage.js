@@ -11,6 +11,7 @@ const ORDERS_FILE = path.join(DATA_DIR, "orders.json");
 let state = {
   orders: {},
   processedDeliveries: [],
+  feedback: [],
 };
 
 function loadInitialState() {
@@ -25,6 +26,7 @@ function loadInitialState() {
           processedDeliveries: Array.isArray(parsed.processedDeliveries)
             ? parsed.processedDeliveries.slice(-2000)
             : [],
+          feedback: Array.isArray(parsed.feedback) ? parsed.feedback.slice(0, 500) : [],
         };
       }
     }
@@ -78,4 +80,37 @@ export function markDeliveryProcessed(deliveryId) {
     }
     persist();
   }
+}
+
+export function listFeedbackItems() {
+  if (!Array.isArray(state.feedback)) state.feedback = [];
+  return [...state.feedback].sort(
+    (a, b) => Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0)
+  );
+}
+
+export function addFeedbackItem(item) {
+  if (!Array.isArray(state.feedback)) state.feedback = [];
+  const existsIdx = state.feedback.findIndex((f) => f.id === item.id);
+  if (existsIdx >= 0) {
+    state.feedback[existsIdx] = item;
+  } else {
+    state.feedback.unshift(item);
+    if (state.feedback.length > 500) {
+      state.feedback = state.feedback.slice(0, 500);
+    }
+  }
+  persist();
+  return item;
+}
+
+export function deleteFeedbackItem(id) {
+  if (!Array.isArray(state.feedback)) return false;
+  const before = state.feedback.length;
+  state.feedback = state.feedback.filter((f) => f.id !== id);
+  if (state.feedback.length !== before) {
+    persist();
+    return true;
+  }
+  return false;
 }

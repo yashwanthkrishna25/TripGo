@@ -13,6 +13,7 @@ import {
   Settings,
   ShieldAlert,
   Sparkles,
+  Star,
   Sun,
   User,
   Users,
@@ -94,6 +95,13 @@ export function Navbar({ onOpenChat, onOpenMobileMenu }) {
                 Customer Trips
               </Link>
               <Link
+                to="/admin?tab=reviews"
+                className={pillClass(location.pathname === "/admin" && currentTab === "reviews")}
+              >
+                <Star className="h-4 w-4" />
+                Reviews
+              </Link>
+              <Link
                 to="/admin?tab=users"
                 className={pillClass(location.pathname === "/admin" && currentTab === "users")}
               >
@@ -142,6 +150,10 @@ export function Navbar({ onOpenChat, onOpenMobileMenu }) {
               <NavLink to="/ai-concierge" className={navLinkClass}>
                 <Bot className="h-4 w-4" />
                 TripGo Genius
+              </NavLink>
+              <NavLink to="/feedback" className={navLinkClass}>
+                <Star className="h-4 w-4" />
+                Reviews
               </NavLink>
               {user && (
                 <NavLink to="/settings" className={navLinkClass}>
