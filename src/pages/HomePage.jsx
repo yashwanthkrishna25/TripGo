@@ -179,6 +179,31 @@ function SignedInCustomerHome({ user, onOpenChat }) {
             Plan <ArrowRight className="h-4 w-4" />
           </Button>
         </form>
+
+        <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
+          <span className="font-semibold text-[#F4EFEA]/75">Instant 1-Click Previews:</span>
+          <button
+            type="button"
+            onClick={() => navigate("/view-trip/demo-goa")}
+            className="rounded-full border border-white/20 bg-white/10 px-3 py-1 font-semibold text-white transition hover:bg-white/20"
+          >
+            Goa · 3D (₹6,500)
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate("/view-trip/demo-kerala")}
+            className="rounded-full border border-white/20 bg-white/10 px-3 py-1 font-semibold text-white transition hover:bg-white/20"
+          >
+            Kerala · 4D (₹14,000)
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate("/view-trip/demo-kyoto")}
+            className="rounded-full border border-white/20 bg-white/10 px-3 py-1 font-semibold text-white transition hover:bg-white/20"
+          >
+            Kyoto · 4D (₹68,000)
+          </button>
+        </div>
       </div>
 
       {/* Recent Saved Trips */}

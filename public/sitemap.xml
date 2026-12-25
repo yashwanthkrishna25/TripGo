@@ -16,6 +16,21 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://trip-go-chi.vercel.app/view-trip/demo-goa</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://trip-go-chi.vercel.app/view-trip/demo-kerala</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://trip-go-chi.vercel.app/view-trip/demo-kyoto</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://trip-go-chi.vercel.app/ai-concierge</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

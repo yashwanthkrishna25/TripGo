@@ -25,6 +25,7 @@ import { TripMap } from "@/components/trip/TripMap";
 import { PackingChecklist } from "@/components/trip/PackingChecklist";
 import { PaymentModal } from "@/components/checkout/PaymentModal";
 import { getTripById, toggleTripFavorite, updateTripData } from "@/services/tripService";
+import { setPageSeo } from "@/services/feedbackService";
 import { getCustomerBookings } from "@/services/bookingService";
 import { useAuth } from "@/context/AuthContext";
 import { formatCurrency } from "@/utils/formatters";
@@ -74,6 +75,14 @@ export default function ViewTripPage() {
         } else {
           setTrip(data);
           setActiveTripContext?.(data);
+          const loc = data.userSelection?.location || data.tripData?.location || "Trip Plan";
+          setPageSeo({
+            title: `${loc} ${data.userSelection?.noOfDays || ""}-Day Itinerary | TripGo`,
+            description:
+              data.tripData?.summary ||
+              `Explore ${loc} budget itinerary, trains, flights, hotels & famous local food on TripGo.`,
+            path: `/view-trip/${tripId}`,
+          });
         }
       } catch (err) {
         console.error(err);
@@ -174,14 +183,45 @@ export default function ViewTripPage() {
 
   return (
     <div className="w-full space-y-8 px-4 py-6 sm:px-6 lg:px-8">
+      {trip.isDemo && (
+        <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary/30 bg-primary/10 px-4 py-3 text-xs">
+          <div>
+            <span className="font-bold text-primary">Instant Live Demo Trip</span>
+            <span className="ml-2 text-muted-foreground">
+              Explore real places, map pins, trains/flights/buses &amp; hotels — or customize this for your exact dates &amp; budget.
+            </span>
+          </div>
+          <Button
+            type="button"
+            size="sm"
+            onClick={() =>
+              navigate("/create-trip", {
+                state: {
+                  prefill: {
+                    origin: trip.userSelection?.origin || "",
+                    location: trip.userSelection?.location || "",
+                    noOfDays: trip.userSelection?.noOfDays || 3,
+                    budgetAmount: trip.userSelection?.budgetAmount || "",
+                    currency: trip.userSelection?.currency || "INR",
+                  },
+                },
+              })
+            }
+            className="rounded-full text-xs"
+          >
+            Customize This Trip →
+          </Button>
+        </div>
+      )}
+
       <div className="no-print flex flex-wrap items-center justify-between gap-3">
         <Button
           type="button"
           variant="ghost"
-          onClick={() => navigate("/my-trips")}
+          onClick={() => navigate(user ? "/my-trips" : "/")}
           className="gap-1.5 rounded-full"
         >
-          <ArrowLeft className="h-4 w-4" /> My Trips
+          <ArrowLeft className="h-4 w-4" /> {user ? "My Trips" : "Back to Home"}
         </Button>
 
         <Button

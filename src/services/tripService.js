@@ -11,6 +11,7 @@ import {
   where,
 } from "firebase/firestore";
 import { db } from "@/services/firebaseConfig";
+import { DEMO_TRIPS } from "@/constants/demoTrips";
 
 const COLLECTION_NAME = "AITrips";
 
@@ -39,6 +40,9 @@ export async function saveTrip({ user, userSelection, tripData }) {
 }
 
 export async function getTripById(tripId) {
+  if (tripId && DEMO_TRIPS[tripId]) {
+    return DEMO_TRIPS[tripId];
+  }
   const snap = await getDoc(doc(db, COLLECTION_NAME, tripId));
   if (!snap.exists()) return null;
   return { id: snap.id, ...snap.data() };
@@ -69,6 +73,9 @@ export async function getUserTrips(user) {
 }
 
 export async function toggleTripFavorite(tripId, currentVal) {
+  if (tripId && DEMO_TRIPS[tripId]) {
+    return !currentVal;
+  }
   await updateDoc(doc(db, COLLECTION_NAME, tripId), {
     isFavorite: !currentVal,
   });
@@ -76,12 +83,14 @@ export async function toggleTripFavorite(tripId, currentVal) {
 }
 
 export async function updateTripPackingChecklist(tripId, checkedItems) {
+  if (tripId && DEMO_TRIPS[tripId]) return;
   await updateDoc(doc(db, COLLECTION_NAME, tripId), {
     checkedPackingItems: checkedItems,
   });
 }
 
 export async function updateTripData(tripId, updatedTripData) {
+  if (tripId && DEMO_TRIPS[tripId]) return;
   await updateDoc(doc(db, COLLECTION_NAME, tripId), {
     tripData: updatedTripData,
   });

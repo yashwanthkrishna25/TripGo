@@ -220,7 +220,32 @@ export function Hero4K({ onOpenChat }) {
             </Button>
           </form>
 
-          <div className="relative z-10 mt-6 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-200">
+          <div className="relative z-10 mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs text-slate-200">
+            <span className="font-semibold text-white/80">Instant 1-Click Demo:</span>
+            <button
+              type="button"
+              onClick={() => navigate("/view-trip/demo-goa")}
+              className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/35 bg-emerald-500/20 px-3.5 py-1.5 font-semibold text-emerald-100 backdrop-blur-md transition hover:bg-emerald-500/35"
+            >
+              Goa · 3D (₹6,500)
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate("/view-trip/demo-kerala")}
+              className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/35 bg-amber-500/20 px-3.5 py-1.5 font-semibold text-amber-100 backdrop-blur-md transition hover:bg-amber-500/35"
+            >
+              Kerala · 4D (₹14,000)
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate("/view-trip/demo-kyoto")}
+              className="inline-flex items-center gap-1.5 rounded-full border border-primary/45 bg-primary/25 px-3.5 py-1.5 font-semibold text-white backdrop-blur-md transition hover:bg-primary/40"
+            >
+              Kyoto · 4D (₹68,000)
+            </button>
+          </div>
+
+          <div className="relative z-10 mt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-200">
             <button
               type="button"
               onClick={onOpenChat}
