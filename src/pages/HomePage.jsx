@@ -29,6 +29,7 @@ import { getUserTrips } from "@/services/tripService";
 import { detectCurrentLocation } from "@/services/locationService";
 import { CURRENCIES } from "@/constants/options";
 import { formatCurrency } from "@/utils/formatters";
+import { setPageSeo } from "@/services/feedbackService";
 
 function SignedInCustomerHome({ user, onOpenChat }) {
   const navigate = useNavigate();
@@ -245,6 +246,15 @@ export default function HomePage() {
   const { openChat } = useOutletContext() || {};
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    setPageSeo({
+      title: "TripGo — Free AI Trip Planner, Hotels & Travel Booking",
+      description:
+        "Plan any trip on your exact budget with TripGo AI. Explore live Google Maps places, famous food, hotels & book flights, trains, buses & rides.",
+      path: "/",
+    });
+  }, []);
 
   useEffect(() => {
     if (location.hash === "#explore") {

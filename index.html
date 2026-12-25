@@ -2,18 +2,23 @@
 <html lang="en" suppressHydrationWarning>
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <title>TripGo. — AI Travel Companion, Budget Planner &amp; Booking Platform</title>
+    <meta name="application-name" content="TripGo." />
+    <title>TripGo — Free AI Trip Planner, Hotels &amp; Travel Booking</title>
     <meta
       name="description"
-      content="Plan end-to-end trips within your exact budget using TripGo AI. Explore live Google Maps places, famous local foods, curated stays, flights, trains, buses &amp; instant UPI QR passes."
+      content="Plan any trip on your exact budget with TripGo AI. Explore live Google Maps places, famous food, hotels &amp; book flights, trains, buses &amp; rides."
     />
     <meta
       name="keywords"
-      content="TripGo, TripGo Travel Companion, AI Trip Planner, Budget Travel Planner, Multi-Modal Travel Booking, Train Bus Flight Hotel Booking, YK Studio"
+      content="TripGo, TripGo Travel Companion, AI Trip Planner, Free Trip Planner, Budget Travel Planner, Multi-Modal Travel Booking, Train Bus Flight Hotel Booking, YK Studio"
     />
     <meta name="author" content="P. Yashwanth Krishna — YK STUDIO" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -22,12 +27,12 @@
 
     <!-- Open Graph / WhatsApp / LinkedIn / Facebook Preview -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="TripGo. Travel Companion" />
+    <meta property="og:site_name" content="TripGo." />
     <meta property="og:url" content="https://trip-go-chi.vercel.app/" />
-    <meta property="og:title" content="TripGo. — AI Travel Companion &amp; Budget Trip Planner" />
+    <meta property="og:title" content="TripGo — Free AI Trip Planner, Hotels &amp; Travel Booking" />
     <meta
       property="og:description"
-      content="AI day-by-day itineraries, live Google Maps places, famous local food &amp; multi-modal transit booking inside one unified experience."
+      content="Plan any trip on your exact budget with TripGo AI. Explore live Google Maps places, famous food, hotels &amp; book flights, trains, buses &amp; rides."
     />
     <meta property="og:image" content="https://trip-go-chi.vercel.app/og-preview.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -35,33 +40,43 @@
 
     <!-- Twitter / X Preview -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="TripGo. — AI Travel Companion &amp; Budget Trip Planner" />
+    <meta name="twitter:title" content="TripGo — Free AI Trip Planner, Hotels &amp; Travel Booking" />
     <meta
       name="twitter:description"
-      content="Plan trips by budget, discover famous dishes &amp; stays, and book seamless transit with instant QR passes."
+      content="Plan any trip on your exact budget with TripGo AI. Explore live Google Maps places, famous food, hotels &amp; book flights, trains, buses &amp; rides."
     />
     <meta name="twitter:image" content="https://trip-go-chi.vercel.app/og-preview.jpg" />
 
-    <!-- Structured Data for Google Search (AggregateRating added dynamically only when real reviews exist) -->
+    <!-- Structured Data for Google Search (Site Name overrides Vercel + dynamic AggregateRating when real reviews exist) -->
     <script id="tripgo-schema-jsonld" type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "TripGo. Travel Companion",
-        "url": "https://trip-go-chi.vercel.app/",
-        "applicationCategory": "TravelApplication",
-        "operatingSystem": "Web",
-        "description": "AI-powered budget trip planner, live Google Maps explorer, curated luxury stays, famous local foods, and multi-modal transit booking platform.",
-        "author": {
-          "@type": "Person",
-          "name": "P. Yashwanth Krishna",
-          "url": "https://github.com/yashwanthkrishna25"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "INR"
-        }
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "TripGo.",
+            "alternateName": ["TripGo", "TripGo Travel Companion", "TripGo AI"],
+            "url": "https://trip-go-chi.vercel.app/"
+          },
+          {
+            "@type": "WebApplication",
+            "name": "TripGo. Travel Companion",
+            "url": "https://trip-go-chi.vercel.app/",
+            "applicationCategory": "TravelApplication",
+            "operatingSystem": "Web",
+            "description": "Plan any trip on your exact budget with TripGo AI. Explore live Google Maps places, famous food, hotels & book flights, trains, buses & rides.",
+            "author": {
+              "@type": "Person",
+              "name": "P. Yashwanth Krishna",
+              "url": "https://github.com/yashwanthkrishna25"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "INR"
+            }
+          }
+        ]
       }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />

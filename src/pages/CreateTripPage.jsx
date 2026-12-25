@@ -46,6 +46,7 @@ import { saveTrip } from "@/services/tripService";
 import { detectCurrentLocation } from "@/services/locationService";
 import { dispatchTripToWhatsAppAndGmail } from "@/services/notificationService";
 import { formatCurrency } from "@/utils/formatters";
+import { setPageSeo } from "@/services/feedbackService";
 
 const TRANSPORT_PREFERENCES = [
   { id: "All Modes (AI Best)", label: "All Modes", icon: Compass },
@@ -81,6 +82,15 @@ export default function CreateTripPage() {
   const [loading, setLoading] = useState(false);
   const [authDialogOpen, setAuthDialogOpen] = useState(false);
   const [autoSendSummary, setAutoSendSummary] = useState(true);
+
+  useEffect(() => {
+    setPageSeo({
+      title: "AI Trip Planner — Budget Itinerary, Trains & Hotels | TripGo",
+      description:
+        "Enter your starting city, destination, days & budget to generate an AI itinerary with flights, trains, buses, hotels & famous local food.",
+      path: "/create-trip",
+    });
+  }, []);
 
   useEffect(() => {
     if (!prefill?.origin && typeof navigator !== "undefined" && navigator.permissions?.query) {

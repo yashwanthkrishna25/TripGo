@@ -63,24 +63,50 @@ export function summarizeFeedback(items = []) {
   };
 }
 
+export function setPageSeo({ title, description, path = "/" }) {
+  if (typeof document === "undefined") return;
+  if (title) document.title = title;
+  if (description) {
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (descMeta) descMeta.setAttribute("content", description);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute("content", description);
+  }
+  const fullUrl = `https://trip-go-chi.vercel.app${path.startsWith("/") ? path : `/${path}`}`;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) canonical.setAttribute("href", fullUrl);
+  const ogUrl = document.querySelector('meta[property="og:url"]');
+  if (ogUrl) ogUrl.setAttribute("content", fullUrl);
+  if (title) {
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", title);
+  }
+}
+
 /**
- * Updates the JSON-LD WebApplication schema in index.html with genuine aggregateRating
- * ONLY when real submitted reviews exist (strictly compliant with Google Review Snippet policy).
+ * Updates the JSON-LD WebSite + WebApplication schema in index.html with genuine
+ * aggregateRating ONLY when real submitted reviews exist (Google Review Snippet compliant).
  */
 export function syncSeoStructuredData({ averageRating, totalReviews, reviews = [] }) {
   if (typeof document === "undefined") return;
   const el = document.getElementById("tripgo-schema-jsonld");
   if (!el) return;
 
-  const baseSchema = {
-    "@context": "https://schema.org",
+  const webSiteNode = {
+    "@type": "WebSite",
+    name: "TripGo.",
+    alternateName: ["TripGo", "TripGo Travel Companion", "TripGo AI"],
+    url: "https://trip-go-chi.vercel.app/",
+  };
+
+  const webAppNode = {
     "@type": "WebApplication",
     name: "TripGo. Travel Companion",
     url: "https://trip-go-chi.vercel.app/",
     applicationCategory: "TravelApplication",
     operatingSystem: "Web",
     description:
-      "AI-powered budget trip planner, live Google Maps explorer, curated luxury stays, famous local foods, and multi-modal transit booking platform.",
+      "Plan any trip on your exact budget with TripGo AI. Explore live Google Maps places, famous food, hotels & book flights, trains, buses & rides.",
     author: {
       "@type": "Person",
       name: "P. Yashwanth Krishna",
@@ -94,7 +120,7 @@ export function syncSeoStructuredData({ averageRating, totalReviews, reviews = [
   };
 
   if (totalReviews > 0 && averageRating > 0) {
-    baseSchema.aggregateRating = {
+    webAppNode.aggregateRating = {
       "@type": "AggregateRating",
       ratingValue: String(averageRating),
       bestRating: "5",
@@ -103,7 +129,7 @@ export function syncSeoStructuredData({ averageRating, totalReviews, reviews = [
     };
     const publicReviews = reviews.filter((r) => r.allowFeature !== false).slice(0, 5);
     if (publicReviews.length > 0) {
-      baseSchema.review = publicReviews.map((r) => ({
+      webAppNode.review = publicReviews.map((r) => ({
         "@type": "Review",
         author: { "@type": "Person", name: String(r.name || "Traveler") },
         reviewRating: {
@@ -120,7 +146,10 @@ export function syncSeoStructuredData({ averageRating, totalReviews, reviews = [
     }
   }
 
-  el.textContent = JSON.stringify(baseSchema);
+  el.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [webSiteNode, webAppNode],
+  });
 }
 
 export async function fetchCustomerFeedback() {

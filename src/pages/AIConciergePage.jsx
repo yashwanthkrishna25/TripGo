@@ -25,6 +25,7 @@ import { Aurora } from "@/components/reactbits/Aurora";
 import { compressVisionImage, renderRichMessage } from "@/components/chat/AIChatWidget";
 import { useAuth } from "@/context/AuthContext";
 import { loadRecentChatHistory, sendConciergeMessage } from "@/services/chatService";
+import { setPageSeo } from "@/services/feedbackService";
 
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
@@ -84,6 +85,15 @@ export default function AIConciergePage() {
     recognition.onend = () => setListening(false);
     recognition.start();
   };
+
+  useEffect(() => {
+    setPageSeo({
+      title: "TripGo Genius — AI Travel, Food & Landmark Vision Chat",
+      description:
+        "Upload any dish, hotel menu, landmark or antique photo for instant AI identification, local food recommendations & trip budget help.",
+      path: "/ai-concierge",
+    });
+  }, []);
 
   useEffect(() => {
     const intro =

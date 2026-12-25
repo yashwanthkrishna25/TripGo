@@ -1,0 +1,31 @@
+{
+  "name": "TripGo — AI Trip Planner & Travel Booking",
+  "short_name": "TripGo.",
+  "description": "Plan any trip on your exact budget with TripGo AI. Explore live Google Maps places, famous food, hotels & book flights, trains, buses & rides.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4EFEA",
+  "theme_color": "#F25C6E",
+  "icons": [
+    {
+      "src": "/favicon-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

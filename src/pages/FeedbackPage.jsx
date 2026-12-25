@@ -19,6 +19,7 @@ import { useAuth } from "@/context/AuthContext";
 import {
   FEEDBACK_CATEGORIES,
   fetchCustomerFeedback,
+  setPageSeo,
   submitCustomerFeedback,
 } from "@/services/feedbackService";
 
@@ -54,7 +55,12 @@ export default function FeedbackPage() {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    document.title = "Customer Reviews & 5-Star Feedback | TripGo. Travel Companion";
+    setPageSeo({
+      title: "Customer Reviews & 5-Star Ratings | TripGo",
+      description:
+        "Read real traveler reviews or rate your TripGo AI trip planning & booking experience in 15 seconds.",
+      path: "/feedback",
+    });
     fetchCustomerFeedback()
       .then((res) => {
         setReviews(res.reviews || []);
